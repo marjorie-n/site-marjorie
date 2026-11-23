@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Étude de cas : refonte UX du site de l’association Coeurious – Marjorie Ngoupende</title>
+  <meta name="description" content="Étude de cas UX/UI : un an de refonte pour l’association Coeurious. Recherche utilisateurs, parcours testés à distance, maquettes, design system et accessibilité.">
+  <link rel="canonical" href="https://marjorie-ngoupende.netlify.app/realisation-coeurious.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Marjorie Ngoupende">
+  <meta property="og:title" content="Étude de cas : refonte UX de l’association Coeurious">
+  <meta property="og:description" content="Recherche utilisateurs, parcours testés, maquettes, design system et accessibilité.">
+  <meta property="og:url" content="https://marjorie-ngoupende.netlify.app/realisation-coeurious.html">
+  <meta property="og:image" content="https://marjorie-ngoupende.netlify.app/projet-coeurious.jpg">
+  <meta property="og:image:alt" content="Maquette de la page d’accueil Coeurious : « Donnez du sens à vos moments de vie ».">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="logo.png">
+  <script>
+    try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+  </script>
+  <style>
+    /* ===== Palette basée sur la couleur du logo #004952 (contrastes ≥ 4.5:1 vérifiés) ===== */
+    :root {
+      --fond: #ffffff;
+      --fond-alt: #f5f7f7;
+      --fond-accent: #e6f0f1;
+      --texte: #1b1f22;
+      --texte-doux: #4b5357;
+      --accent: #004952;
+      --accent-fonce: #004952;
+      --accent-texte: #ffffff;
+      --bordure: #cdd5d6;
+      --focus: #b3261e;
+      --pied: #004952;
+      --pied-texte: #ffffff;
+      --pied-lien: #a8e0e6;
+      --pied-filet: #2f6f77;
+      color-scheme: light;
+    }
+    /* Thème sombre : selon le système, sauf si la personne a choisi « clair » */
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --fond: #121516;
+        --fond-alt: #1a1e20;
+        --fond-accent: #0f2e32;
+        --texte: #e9eeef;
+        --texte-doux: #b9c3c5;
+        --accent: #7fc8d0;
+        --accent-fonce: #7fc8d0;
+        --accent-texte: #0e1a19;
+        --bordure: #364042;
+        --focus: #ffb4ab;
+        --pied: #00343b;
+        --pied-texte: #e9eeef;
+        --pied-lien: #a8e0e6;
+        --pied-filet: #1f5960;
+        color-scheme: dark;
+      }
+    }
+    /* Thème sombre choisi manuellement */
+    :root[data-theme="dark"] {
+      --fond: #121516;
+      --fond-alt: #1a1e20;
+      --fond-accent: #0f2e32;
+      --texte: #e9eeef;
+      --texte-doux: #b9c3c5;
+      --accent: #7fc8d0;
+      --accent-fonce: #7fc8d0;
+      --accent-texte: #0e1a19;
+      --bordure: #364042;
+      --focus: #ffb4ab;
+      --pied: #00343b;
+      --pied-texte: #e9eeef;
+      --pied-lien: #a8e0e6;
+      --pied-filet: #1f5960;
+      color-scheme: dark;
+    }
+
+    /* ===== Base ===== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body {
+      margin: 0;
+      background: var(--fond);
+      color: var(--texte);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 1.125rem;
+      line-height: 1.6;
+    }
+    .conteneur { max-width: 70rem; margin: 0 auto; padding: 0 1rem; }
+    h1, h2, h3 { line-height: 1.25; margin-top: 0; }
+    h2 { font-size: 1.75rem; margin-bottom: 1rem; }
+    h3 { font-size: 1.25rem; margin-bottom: .5rem; }
+    p { margin-top: 0; }
+    a { color: var(--accent); text-underline-offset: .2em; }
+    a:hover { text-decoration-thickness: 2px; }
+    img { max-width: 100%; height: auto; display: block; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+    /* ===== Liens d'évitement ===== */
+    .evitement { position: absolute; left: 0; top: 0; margin: 0; padding: 0; list-style: none; }
+    .evitement a {
+      position: absolute; left: 1rem; top: -5rem; white-space: nowrap;
+      background: var(--accent); color: var(--accent-texte);
+      padding: .6rem 1rem; border-radius: .3rem; z-index: 10;
+    }
+    .evitement a:focus { top: 1rem; }
+
+    /* ===== En-tête ===== */
+    header { border-bottom: 1px solid var(--bordure); }
+    .entete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 2rem; padding: 1.25rem 1rem; }
+    .marque { display: flex; align-items: center; gap: .85rem; text-decoration: none; color: var(--texte); }
+    .logo { width: 3.5rem; height: 3.5rem; border-radius: .4rem; flex-shrink: 0; }
+    .marque strong { display: block; font-size: 1.3rem; }
+    .marque-texte span { display: block; font-size: 1rem; color: var(--texte-doux); }
+    nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+    nav a { display: inline-block; padding: .5rem 0; font-weight: 600; text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+
+    /* ===== Bandeau d'accroche ===== */
+    .accroche { background: var(--fond-accent); padding: 4rem 0; }
+    .accroche h1 { font-size: clamp(2rem, 5.5vw, 3.2rem); max-width: 48rem; margin-bottom: 1.25rem; }
+    .accroche h1 strong { color: var(--accent-fonce); }
+    .accroche p { font-size: 1.25rem; max-width: 44rem; color: var(--texte-doux); }
+    .accroche-grille { display: grid; gap: 2.5rem; align-items: center; grid-template-columns: 1fr; }
+    @media (min-width: 52rem) { .accroche-grille { grid-template-columns: minmax(0, 1fr) 18rem; } }
+    .portrait { margin: 0; max-width: 9rem; order: -1; }
+    @media (min-width: 52rem) { .portrait { max-width: 18rem; order: 0; } }
+    .portrait img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%; border-radius: .5rem; border-bottom: 6px solid var(--accent); }
+    .bouton {
+      display: inline-block; margin-top: .5rem;
+      background: var(--accent); color: var(--accent-texte);
+      padding: .85rem 1.5rem; border-radius: .3rem;
+      font-weight: 700; text-decoration: none;
+    }
+    .bouton:hover { text-decoration: underline; }
+    .bouton-secondaire { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
+
+    /* ===== Sections ===== */
+    section { padding: 3.5rem 0; }
+    .fond-alt { background: var(--fond-alt); }
+    .intro-section { color: var(--texte-doux); max-width: 44rem; margin-bottom: 1.75rem; }
+
+    /* Deux grands piliers */
+    .piliers { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); }
+    .pilier { border-left: 6px solid var(--accent); padding: .25rem 0 .25rem 1.25rem; }
+    .pilier h2 { margin-bottom: .5rem; }
+    .pilier p { color: var(--texte-doux); margin: 0; }
+
+    /* Grilles de cartes */
+    .grille { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); }
+    .carte { background: var(--fond); border: 1px solid var(--bordure); border-bottom: 4px solid var(--accent); padding: 1.5rem; display: flex; flex-direction: column; }
+    .carte p { color: var(--texte-doux); margin-bottom: 0; }
+    .carte img { margin: -1.5rem -1.5rem 1.25rem; max-width: calc(100% + 3rem); }
+    .carte .badge { align-self: flex-start; margin: 0 0 .75rem; padding: .2rem .65rem; border: 1px solid var(--accent); border-radius: 999px; background: var(--fond-accent); color: var(--accent); font-size: .9rem; font-weight: 600; }
+    .appel-projet { margin-top: 2rem; font-size: 1.05rem; }
+    .carte .meta { font-size: .95rem; margin-top: auto; padding-top: 1rem; color: var(--texte-doux); }
+
+    /* En-tête de section avec lien « voir tout » */
+    .tete-section { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1.5rem; margin-bottom: 1.5rem; }
+    .tete-section h2 { margin: 0; }
+
+    /* Bloc contact */
+    .bloc-contact { background: var(--fond-accent); padding: 2rem; border-radius: .3rem; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); align-items: center; }
+    .bloc-contact h2 { margin-bottom: .5rem; }
+    .bloc-contact p { margin: 0; color: var(--texte-doux); }
+    .reseaux { list-style: none; margin: 1rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+
+    /* ===== Pied de page ===== */
+    footer { background: var(--pied); color: var(--pied-texte); padding: 3rem 0 2rem; font-size: 1rem; }
+    footer a { color: var(--pied-lien); }
+    footer :focus-visible { outline-color: #ffb4ab; }
+    .pied-haut { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); margin-bottom: 2rem; }
+    footer h2 { font-size: 1.15rem; margin-bottom: .75rem; }
+    footer dl { margin: 0; }
+    footer dt { font-weight: 700; margin-top: .5rem; }
+    footer dd { margin: 0; }
+    footer { color-scheme: dark; }
+    footer h3 { font-size: 1.05rem; margin: 1.25rem 0 .5rem; }
+    footer ul.consignes { margin: 0; padding-left: 1.2rem; }
+    footer ul.consignes li { margin-bottom: .5rem; }
+    footer kbd { font-family: inherit; font-weight: 700; }
+    footer details { margin-top: 1rem; }
+    footer summary { cursor: pointer; font-weight: 700; color: var(--pied-lien); text-decoration: underline; text-underline-offset: .2em; }
+    footer summary:hover { text-decoration-thickness: 2px; }
+    footer details[open] summary { margin-bottom: .5rem; }
+    footer fieldset { border: 0; margin: 0; padding: 0; }
+    footer legend { padding: 0; margin-bottom: .5rem; }
+    .choix-theme { display: flex; align-items: center; gap: .6rem; padding: .3rem 0; cursor: pointer; }
+    .parametres { margin-top: 2rem; }
+    .choix-theme input {
+      appearance: none; -webkit-appearance: none; margin: 0; flex-shrink: 0;
+      width: 1.25rem; height: 1.25rem; border-radius: 50%;
+      border: 2px solid var(--pied-texte); background: transparent; cursor: pointer;
+      display: grid; place-content: center;
+    }
+    .choix-theme input::before { content: ""; width: .6rem; height: .6rem; border-radius: 50%; transform: scale(0); background: var(--pied-lien); }
+    .choix-theme input:checked { border-color: var(--pied-lien); }
+    .choix-theme input:checked::before { transform: scale(1); }
+    @media (forced-colors: active) { .choix-theme input:checked::before { background: CanvasText; } }
+    main:focus, footer:focus { outline: none; }
+
+    /* Mode contraste élevé de Windows : on garde le contour des boutons */
+    @media (forced-colors: active) {
+      .bouton { border: 2px solid ButtonText; }
+      .carte { border-bottom-width: 1px; }
+    }
+
+    .pied-liens { list-style: none; margin: 0; padding: 1.5rem 0 0; border-top: 1px solid var(--pied-filet); display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+
+    /* ===== Étude de cas ===== */
+    .fil { font-size: 1rem; margin: 0 0 1.25rem; }
+    .fil ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem .5rem; }
+    .fil li + li::before { content: "›"; margin-right: .5rem; color: var(--texte-doux); }
+    .cas-chapo { font-size: 1.25rem; color: var(--texte-doux); max-width: 46rem; }
+    .fiche { display: grid; gap: 1rem 2rem; grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); margin: 2rem 0 0; padding: 1.25rem 1.5rem; background: var(--fond); border: 1px solid var(--bordure); border-left: 6px solid var(--accent); }
+    .fiche dt { font-weight: 700; font-size: 1rem; }
+    .fiche dd { margin: 0; color: var(--texte-doux); font-size: 1rem; }
+    .cas { max-width: 50rem; }
+    .cas h2 { margin-top: 0; }
+    .cas ul { padding-left: 1.2rem; }
+    .cas li { margin-bottom: .4rem; }
+    .visuel { margin: 2rem 0 0; max-width: 75rem; }
+    .visuel img { border: 1px solid var(--bordure); border-radius: .3rem; }
+    .visuel figcaption { font-size: 1rem; color: var(--texte-doux); margin-top: .6rem; }
+    .chiffres { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr)); }
+    .chiffres li { background: var(--fond-accent); padding: 1rem 1.25rem; border-radius: .3rem; margin: 0; }
+    .chiffres strong { display: block; font-size: 1.75rem; color: var(--accent-fonce); line-height: 1.2; }
+    .etapes { counter-reset: etape; list-style: none; padding: 0 !important; }
+    .etapes li { counter-increment: etape; position: relative; padding-left: 3rem; margin-bottom: 1rem; }
+    .etapes li::before { content: counter(etape); position: absolute; left: 0; top: 0; width: 2rem; height: 2rem; border-radius: 50%; background: var(--accent); color: var(--accent-texte); font-weight: 700; display: grid; place-content: center; font-size: 1rem; }
+    blockquote.temoignage { margin: 1.5rem 0 0; padding: 1.25rem 1.5rem; border-left: 6px solid var(--accent); background: var(--fond-accent); font-size: 1.2rem; }
+    blockquote.temoignage p { margin: 0; }
+    blockquote.temoignage footer { all: unset; display: block; margin-top: .5rem; font-size: 1rem; color: var(--texte-doux); }
+  </style>
+</head>
+<body>
+
+  <ul class="evitement">
+    <li><a href="#contenu">Aller au contenu</a></li>
+    <li><a href="#pied-de-page">Aller au pied de page</a></li>
+  </ul>
+
+  <header>
+    <div class="conteneur entete">
+      <a class="marque" href="./">
+        <img class="logo" src="logo.png" alt="" width="56" height="56">
+        <span class="marque-texte">
+          <strong>Marjorie Ngoupende</strong>
+          <span>Web design et accessibilité numérique</span>
+        </span>
+      </a>
+      <nav aria-label="Menu principal">
+        <ul>
+          <li><a href="./#services">Services</a></li>
+          <li><a href="./#realisations" aria-current="true">Réalisations</a></li>
+          <li><a href="./#ressources">Ressources</a></li>
+          <li><a href="./#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu" tabindex="-1">
+
+    <div class="accroche">
+      <div class="conteneur">
+        <nav class="fil" aria-label="Fil d’Ariane">
+          <ol>
+            <li><a href="./">Accueil</a></li>
+            <li><a href="./#realisations">Réalisations</a></li>
+            <li aria-current="page">Coeurious</li>
+          </ol>
+        </nav>
+        <h1>Coeurious : repenser un site pour qu’il <strong>guide</strong> au lieu de tout dire</h1>
+        <p class="cas-chapo">Étude de cas UX/UI. Pendant un an, j’ai accompagné l’association Coeurious dans la refonte de son site : recherche utilisateurs, parcours testés à distance, maquettes, design system et accessibilité.</p>
+        <dl class="fiche">
+          <div><dt>Client</dt><dd>Coeurious, association</dd></div>
+          <div><dt>Période</dt><dd>2025 – 2026, environ un an</dd></div>
+          <div><dt>Mon rôle</dt><dd>UX/UI designer : recherche, conception, tests, design system</dd></div>
+          <div><dt>Outils</dt><dd>Figma (maquettes, prototype, variables), Slack</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <section aria-labelledby="titre-contexte">
+      <div class="conteneur">
+        <figure class="visuel">
+          <img src="projet-coeurious.jpg" alt="Maquette de la nouvelle page d’accueil Coeurious, fond violet : le titre « Donnez du sens à vos moments de vie », un bouton jaune « Réaliser ma première Facette » et l’illustration d’une femme qui écrit dans un carnet." width="960" height="540">
+          <figcaption>La nouvelle page d’accueil, version finale (V2 « Carbon »).</figcaption>
+        </figure>
+        <div class="cas">
+          <h2 id="titre-contexte" style="margin-top:2.5rem">Le point de départ</h2>
+          <p>Coeurious aide chacun à transformer un moment de vie en <strong>Facette</strong> : une création personnelle, sur papier ou en numérique, pour célébrer, comprendre ou transmettre une expérience importante.</p>
+          <p>Le site existant voulait tout expliquer à tout le monde : la méthode, la communauté, les ateliers, les différents formats. Résultat : les visiteurs ne comprenaient pas vite à quoi sert Coeurious, ni par où commencer. J’ai repris le projet à la suite d’autres designers, avec une question simple : <strong>comment aider un visiteur à passer à l’action ?</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="fond-alt" aria-labelledby="titre-recherche">
+      <div class="conteneur">
+        <div class="cas">
+          <h2 id="titre-recherche">Comprendre les visiteurs</h2>
+          <p>J’ai commencé par une démarche de <span lang="en">design thinking</span> :</p>
+          <ul>
+            <li><strong>4 personas</strong> : la personne qui cherche à mieux se comprendre, celle qui traverse une transition de vie, celle qui veut transmettre ses souvenirs, et celle qui veut célébrer un moment fort ;</li>
+            <li>une <strong>carte d’empathie</strong> commune, pour voir ce qui les rassemble et ce qui les freine ;</li>
+            <li>des questions « Comment pourrions-nous… ? » et <strong>4 axes prioritaires</strong> : simplifier l’entrée, clarifier les parcours, rendre la valeur visible, rassurer.</li>
+          </ul>
+          <p>L’enseignement principal : les visiteurs ne cherchent pas un outil pour écrire. Ils cherchent <strong>un cadre</strong> qui les aide à se lancer.</p>
+        </div>
+        <figure class="visuel">
+          <img src="coeurious-recherche.jpg" alt="Extrait de la synthèse de recherche : « Les utilisateurs ne cherchent pas un outil pour écrire. Ils cherchent un cadre qui les aide à passer à l’action et à donner du sens. Les utilisateurs veulent donner du sens à leurs expériences ou en garder une trace, mais abandonnent car le produit est perçu comme trop complexe et insuffisamment guidé. »" width="1200" height="496" loading="lazy" decoding="async">
+          <figcaption>L’insight clé issu de la synthèse des personas.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="titre-tests">
+      <div class="conteneur">
+        <div class="cas">
+          <h2 id="titre-tests">Tester avant de décider</h2>
+          <p>Plutôt que de choisir la structure du site en réunion, j’ai construit des <strong>prototypes cliquables</strong> dans Figma, d’abord en basse fidélité, puis en version finale. Chaque test commençait par une mission courte, adaptée à un profil de visiteur :</p>
+          <ol class="etapes">
+            <li><strong>Parcours A, la découverte</strong> : comprendre comment se crée une Facette, vérifier si c’est pour soi, puis se lancer.</li>
+            <li><strong>Parcours B, le doute</strong> : vérifier d’abord si Coeurious peut correspondre, découvrir la méthode, puis se lancer.</li>
+            <li><strong>Parcours C, l’envie d’essayer</strong> : trouver le chemin le plus direct vers sa première Facette.</li>
+          </ol>
+          <p>Les tests se sont faits <strong>à distance</strong>, sans moi : chaque personne naviguait seule, « comme chez elle ». Au fil des versions : moins de choix sur l’accueil, une Facette montrée en exemple dès le début, des étapes numérotées et des appels à l’action plus clairs.</p>
+        </div>
+        <figure class="visuel">
+          <img src="coeurious-parcours.jpg" alt="Écran de consigne du test utilisateur, parcours A : « Votre mission. Vous découvrez Coeurious pour la première fois. Cherchez à comprendre comment se crée une Facette, vérifiez si la démarche est faite pour vous, puis lancez-vous dans votre première Facette. » Bouton « Commencer »." width="1200" height="450" loading="lazy" decoding="async">
+          <figcaption>Un écran de consigne du prototype, avant le parcours A.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="fond-alt" aria-labelledby="titre-maquettes">
+      <div class="conteneur">
+        <div class="cas">
+          <h2 id="titre-maquettes">Du croquis à l’expérience guidée</h2>
+          <p>Le projet a abouti à un choix fort : <strong>une expérience guidée</strong>, qui met en avant un seul point d’entrée, la Facette papier « Carbon », avant de présenter le reste de l’offre. Le site final compte cinq pages : Accueil, Est-ce pour vous ?, Comment ça marche ?, Bénéfices et À propos.</p>
+        </div>
+        <figure class="visuel">
+          <img src="coeurious-avant-apres.jpg" alt="Comparaison de la page d’accueil. À gauche, la maquette basse fidélité en gris, avec deux chemins au choix. À droite, la version finale en violet et jaune, avec un seul appel à l’action et un exemple de Facette Carbon : « Un voyage qui fait grandir »." width="1200" height="700" loading="lazy" decoding="async">
+          <figcaption>À gauche, la maquette basse fidélité testée. À droite, la version finale.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="titre-ds">
+      <div class="conteneur">
+        <div class="cas">
+          <h2 id="titre-ds">Un design system pour passer le relais</h2>
+          <p>Le site est intégré par un développeur de l’association. Pour lui faciliter le travail, j’ai rangé le fichier Figma et créé un <strong>design system</strong> complet, relié aux maquettes :</p>
+          <ul class="chiffres">
+            <li><strong>18</strong> couleurs en variables</li>
+            <li><strong>17</strong> styles de texte</li>
+            <li><strong>21</strong> espacements et rayons</li>
+            <li><strong>9</strong> composants réutilisables</li>
+          </ul>
+          <p style="margin-top:1.5rem">Chaque variable porte son nom CSS, et chaque composant indique les classes HTML à utiliser. Le développeur peut ainsi lire directement les bonnes valeurs dans Figma, sans rien deviner.</p>
+        </div>
+        <figure class="visuel">
+          <img src="coeurious-design-system.jpg" alt="Extrait du design system dans Figma : à gauche, la palette (violets, lilas, jaunes, neutres) avec les noms de variables CSS ; à droite, les composants (en-tête, logo, lien de navigation et boutons) avec leurs classes HTML." width="1200" height="700" loading="lazy" decoding="async">
+          <figcaption>Les couleurs et les composants, avec leurs noms CSS pour l’intégration.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="fond-alt" aria-labelledby="titre-a11y">
+      <div class="conteneur">
+        <div class="cas">
+          <h2 id="titre-a11y">L’accessibilité, dès la maquette</h2>
+          <p>J’ai vérifié chaque page pour atteindre un premier niveau d’accessibilité (RGAA, WCAG 2.2 AA) :</p>
+          <ul>
+            <li>tous les textes atteignent un <strong>contraste suffisant</strong> (4,5:1, ou 3:1 pour les grands titres) ;</li>
+            <li>les icônes illisibles sur fond violet ont été remplacées ;</li>
+            <li>pas de mot isolé en fin de ligne, des titres hiérarchisés ;</li>
+            <li>des <strong>annotations</strong> pour le développeur : textes alternatifs, ordre de lecture, focus clavier visible, boutons des accordéons et du carrousel, formulaire.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="titre-bilan">
+      <div class="conteneur">
+        <div class="cas">
+          <h2 id="titre-bilan">Le bilan</h2>
+          <p>J’ai livré à l’association les maquettes des cinq pages, le prototype avec ses trois parcours, le design system et les consignes d’accessibilité. <strong>L’intégration du site est assurée par l’équipe de l’association.</strong></p>
+          <!-- Citation à activer avec l’accord de Marc : enlever les deux lignes de commentaire autour du bloc.
+          <blockquote class="temoignage">
+            <p>« C’est ce qu’il nous fallait. »</p>
+            <footer>Marc, Coeurious</footer>
+          </blockquote>
+          -->
+          <h3 style="margin-top:2rem">Ce que j’en retiens</h3>
+          <ul>
+            <li>Tester tôt, même avec des maquettes en gris, évite des semaines de débat.</li>
+            <li>Simplifier, c’est choisir : un site qui guide vers une seule action convainc mieux qu’un site qui montre tout.</li>
+            <li>Un design system bien rangé, c’est un relais plus serein avec la personne qui développe.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="fond-alt" aria-labelledby="titre-contact">
+      <div class="conteneur">
+        <div class="bloc-contact">
+          <div>
+            <h2 id="titre-contact">Votre site doit mieux guider vos visiteurs ?</h2>
+            <p>Parlons de votre projet. Je vous réponds sous 48 heures.</p>
+          </div>
+          <div>
+            <a class="bouton" href="mailto:marjorie.ngoupende@gmail.com">Écrire un e-mail</a>
+            <ul class="reseaux">
+              <li><a href="./#realisations">Voir mes autres réalisations</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="pied-de-page" tabindex="-1">
+    <div class="conteneur">
+      <ul class="pied-liens">
+        <li><a href="./">Accueil</a></li>
+        <li><a href="./#mentions-legales">Mentions légales</a></li>
+        <li><a href="./#accessibilite">Accessibilité : premier niveau</a></li>
+        <li>Aucun cookie de suivi</li>
+        <li>© 2026 Marjorie Ngoupende</li>
+      </ul>
+    </div>
+  </footer>
+
+</body>
+</html>
