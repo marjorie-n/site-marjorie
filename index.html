@@ -279,6 +279,55 @@
     .faq summary { cursor: pointer; font-weight: 700; }
     .faq details p { margin: .5rem 0 0; }
     .entete .bouton { margin: 0; padding: .5rem 1rem; }
+
+    /* ===== Présentation en bandes ===== */
+    header, .accroche, .sombre { background: #00343b; color: #fff; }
+    header { border-bottom-color: #2f6f77; }
+    header .marque, header nav a, .marque-texte span { color: #fff; }
+    header .bouton, .accroche .bouton, .sombre .bouton { background: #a8e0e6; color: #00282e; }
+    header .logo { border: 1px solid #a8e0e6; }
+    .accroche { padding: 3rem 0 4rem; }
+    .accroche h1 strong, .accroche .surtitre { color: #a8e0e6; }
+    .accroche > .conteneur > div:first-child > p { color: #e9eeef; }
+    :is(header, .accroche, .sombre) :focus-visible { outline-color: #ffd0c9; }
+    .points { list-style: none; padding: 0; }
+    .points li { position: relative; padding-left: 2rem; margin-bottom: .5rem; }
+    .points li::before { content: "✓" / ""; position: absolute; left: 0; top: .2rem; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: #a8e0e6; color: #00282e; font-size: .85rem; font-weight: 700; display: grid; place-content: center; }
+    .vitrine { margin: 1.5rem 0 0; border: 1px solid #2f6f77; border-radius: .75rem; overflow: hidden; background: #004952; }
+    .vitrine img { width: 100%; }
+    @media (max-width: 51.99rem) { .vitrine { display: none; } }
+    .barre { display: flex; align-items: center; gap: .4rem; padding: .6rem .8rem; font-size: .85rem; }
+    .barre i { width: .7rem; height: .7rem; border-radius: 50%; background: #2f6f77; }
+    .barre span { margin-left: .5rem; }
+    .accroche .presentation p { color: #e9eeef; }
+    .boite-formulaire { color: var(--texte); border: 0; border-radius: 1rem; box-shadow: 0 1.5rem 3rem rgb(0 0 0 / .35); }
+    .accroche .boite-formulaire .bouton { background: var(--accent); color: var(--accent-texte); }
+    .boite-formulaire a { color: var(--accent); }
+    .boite-formulaire :focus-visible { outline-color: var(--focus); }
+    form fieldset label { display: inline-flex; margin: 0 .4rem .5rem 0; padding: .35rem .9rem; border: 1px solid var(--texte-doux); border-radius: 999px; font-size: 1rem; cursor: pointer; }
+    form fieldset label:has(input:checked) { background: var(--fond-accent); border-color: var(--accent); }
+    section { padding: 4.5rem 0; }
+    main h2 { font-size: clamp(1.75rem, 4vw, 2.4rem); }
+    .projets .grille { grid-template-columns: repeat(auto-fit, minmax(min(28rem, 100%), 1fr)); }
+    .projets .carte { border-bottom-width: 1px; border-radius: .9rem; overflow: hidden; }
+    .etapes { background: #a8e0e6; color: #00282e; }
+    .etapes .carte { background: transparent; border: 0; padding: 0; }
+    .etapes .carte p { color: #00282e; }
+    .numero { width: 3rem; height: 3rem; border-radius: 50%; background: #00343b; color: #fff; font-weight: 700; display: grid; place-content: center; margin-bottom: 1rem; }
+    .raisons .pilier { border: 1px solid var(--bordure); border-radius: .9rem; background: var(--fond); padding: 1.5rem; }
+    .raisons h3 { color: var(--accent); font-size: 1.6rem; }
+    .offre-grille { display: grid; gap: 2.5rem; grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); align-items: start; }
+    .sombre .intro-section { color: #e9eeef; }
+    .liste-offre { list-style: none; margin: 0; padding: 0; }
+    .liste-offre li { padding: 1rem 0; border-bottom: 1px solid #2f6f77; }
+    .liste-offre h3 { margin-bottom: .25rem; }
+    .liste-offre p { margin: 0; }
+    .sombre a:not(.bouton) { color: #a8e0e6; }
+    .sombre .bloc-contact { background: transparent; padding: 0; }
+    .sombre .bloc-contact p { color: #e9eeef; }
+    .sombre .bouton-secondaire { background: transparent; color: #fff; border-color: #a8e0e6; }
+    footer { border-top: 1px solid #2f6f77; }
+    @media (forced-colors: active) { .points li::before, .numero { border: 1px solid CanvasText; } }
   </style>
 </head>
 <body>
@@ -297,7 +346,7 @@
           <span>Web design et accessibilité numérique</span>
         </span>
       </a>
-      <a class="bouton" href="#analyse">Analyse gratuite</a>
+      <a class="bouton" href="#analyse">Ma maquette offerte</a>
       <nav aria-label="Menu principal">
         <ul>
           <li><a href="#services">Services</a></li>
@@ -317,21 +366,25 @@
       <div class="conteneur accroche-grille">
         <div>
           <p class="surtitre">Web designer à Toulon · particuliers, professionnels, associations</p>
-          <h1>Votre site est-il <strong>simple</strong> et <strong>accessible à tous</strong> ?</h1>
-          <p>Je le regarde gratuitement et je vous dis ce qui peut freiner vos visiteurs.</p>
+          <h1>Votre nouveau site, en <strong>maquette offerte</strong></h1>
+          <p>Je prépare la page d’accueil de votre site, actuel ou futur. Vous la voyez avant de payer quoi que ce soit.</p>
           <ul class="points">
-            <li><strong>Analyse gratuite</strong> de votre site actuel.</li>
-            <li><strong>Des pistes concrètes</strong>, expliquées simplement.</li>
-            <li><strong>Sans engagement</strong> : vous décidez ensuite.</li>
+            <li><strong>Elle vous plaît ?</strong> Je vous propose un devis pour le site.</li>
+            <li><strong>Elle ne vous plaît pas ?</strong> Vous ne payez rien.</li>
+            <li><strong>Sans acompte pour la maquette, sans engagement.</strong> Tarifs sur devis.</li>
           </ul>
+          <figure class="vitrine">
+            <div class="barre" aria-hidden="true"><i></i><i></i><i></i><span>emilycomynavocat.fr</span></div>
+            <img src="projet-emily-comyn_2.jpg" alt="Site de Maître Emily Comyn, réalisé par Marjorie, sur ordinateur et téléphone" width="960" height="540">
+          </figure>
           <div class="presentation">
             <img src="portrait.jpg" alt="Portrait de Marjorie Ngoupende" width="560" height="700">
-            <p>C’est moi, Marjorie, qui regarde votre site et qui vous réponds.</p>
+            <p>C’est moi, Marjorie, qui prépare votre maquette et qui vous réponds.</p>
           </div>
         </div>
 
         <div class="boite-formulaire" id="analyse">
-          <h2>Recevoir mon analyse gratuite</h2>
+          <h2>Recevoir ma maquette offerte</h2>
           <p>Les champs avec la mention « facultatif » peuvent rester vides.</p>
           <form name="analyse" method="POST" action="/merci.html" data-netlify="true" netlify-honeypot="societe-web">
             <input type="hidden" name="form-name" value="analyse">
@@ -350,7 +403,7 @@
               <label><input type="radio" name="delai" value="Sous 3 mois"> Sous 3 mois</label>
               <label><input type="radio" name="delai" value="Je me renseigne"> Je me renseigne</label>
             </fieldset>
-            <button class="bouton" type="submit">Envoyer ma demande</button>
+            <button class="bouton" type="submit">Demander ma maquette offerte</button>
             <p class="note">Vos informations servent seulement à vous répondre. <a href="#donnees">Vos données</a></p>
           </form>
         </div>
@@ -358,7 +411,7 @@
     </div>
 
     <!-- ===== Réalisations ===== -->
-    <section id="realisations" aria-labelledby="titre-realisations">
+    <section id="realisations" class="projets" aria-labelledby="titre-realisations">
       <div class="conteneur">
         <div class="tete-section">
           <h2 id="titre-realisations">Mes réalisations</h2>
@@ -391,26 +444,26 @@
             <p class="meta">UX/UI · Tests utilisateurs · Design system · <a href="realisation-coeurious.html">Lire l’étude de cas<span class="sr-only"> Coeurious</span></a></p>
           </li>
         </ul>
-        <p class="appel-projet">Votre site pourrait être le prochain. <a href="#analyse">Demander mon analyse gratuite</a></p>
+        <p class="appel-projet">Votre site pourrait être le prochain. <a href="#analyse">Demander ma maquette offerte</a></p>
       </div>
     </section>
 
     <!-- ===== Comment ça marche ===== -->
-    <section aria-labelledby="titre-etapes">
+    <section class="etapes" aria-labelledby="titre-etapes">
       <div class="conteneur">
         <h2 id="titre-etapes">Comment ça marche</h2>
         <ol class="grille">
-          <li class="carte"><h3>1. Vous m’écrivez</h3><p>Vous remplissez le formulaire avec l’adresse de votre site ou votre projet.</p></li>
-          <li class="carte"><h3>2. Je regarde votre site</h3><p>Je vous réponds sous 48 heures, avec des mots simples.</p></li>
-          <li class="carte"><h3>3. Vous décidez</h3><p>Vous souhaitez aller plus loin ? Je vous propose un devis gratuit. Sinon, aucune obligation.</p></li>
+          <li class="carte"><span class="numero" aria-hidden="true">1</span><h3>Vous m’écrivez</h3><p>Vous laissez l’adresse de votre site dans le formulaire. Pas encore de site ? Nous en parlerons.</p></li>
+          <li class="carte"><span class="numero" aria-hidden="true">2</span><h3>Je prépare la maquette</h3><p>Je vous réponds sous 48 heures pour faire le point, puis je vous envoie la maquette de votre page d’accueil.</p></li>
+          <li class="carte"><span class="numero" aria-hidden="true">3</span><h3>Vous décidez</h3><p>Elle vous plaît : je vous propose un devis. Sinon, vous ne payez rien.</p></li>
         </ol>
       </div>
     </section>
 
     <!-- ===== Pourquoi ===== -->
-    <section class="bandeau" aria-labelledby="titre-pourquoi">
+    <section class="raisons fond-alt" aria-labelledby="titre-pourquoi">
       <div class="conteneur">
-        <h2 id="titre-pourquoi">Un site difficile à utiliser fait fuir sans bruit</h2>
+        <h2 id="titre-pourquoi">Un site daté fait perdre des clients sans bruit</h2>
         <ul class="piliers">
           <li class="pilier"><h3>Sur téléphone</h3><p>Le texte doit se lire sans zoomer et les boutons se toucher facilement.</p></li>
           <li class="pilier"><h3>Design UX/UI</h3><p>Vos visiteurs doivent trouver vite ce qu’ils cherchent.</p></li>
@@ -420,28 +473,61 @@
     </section>
 
     <!-- ===== Services ===== -->
-    <section id="services" aria-labelledby="titre-services">
+    <section id="services" class="offre sombre" aria-labelledby="titre-services">
       <div class="conteneur">
+        <div class="offre-grille">
+        <div class="offre-texte">
         <h2 id="titre-services">Mes services</h2>
-        <p class="intro-section">Des prestations claires, adaptées à votre budget et à votre niveau d’autonomie. Le devis est gratuit.</p>
-        <ul class="grille">
-          <li class="carte">
+        <p class="intro-section"><strong>Tarifs sur devis.</strong> Des prestations claires, adaptées à votre budget et à votre niveau d’autonomie. Le devis est gratuit.</p>
+        <a class="bouton" href="#analyse">Recevoir ma maquette offerte</a>
+        </div>
+        <ul class="liste-offre">
+          <li>
+            <h3>Maquette avant paiement</h3>
+            <p>Vous voyez votre page d’accueil avant de payer.</p>
+          </li>
+          <li>
+            <h3>Un site vitrine sur mesure</h3>
+            <p>Accueil, services, à propos, contact : les pages sont définies ensemble dans le devis.</p>
+          </li>
+          <li>
+            <h3>Rapide sur téléphone</h3>
+            <p>Des pages légères, pensées d’abord pour le mobile.</p>
+          </li>
+          <li>
+            <h3>Prêt pour Google et les assistants IA</h3>
+            <p>Titres, descriptions, données structurées et plan du site.</p>
+          </li>
+          <li>
+            <h3>Formulaire et WhatsApp</h3>
+            <p>Vos visiteurs vous contactent facilement.</p>
+          </li>
+          <li>
+            <h3>Retouches prévues</h3>
+            <p>Leur nombre est précisé dans le devis.</p>
+          </li>
+          <li>
+            <h3>Domaine et hébergement à votre nom</h3>
+            <p>En plus du devis. Je vous conseille et je branche tout.</p>
+          </li>
+          <li>
             <h3>Création de site WordPress</h3>
             <p>Un site vitrine accessible, que vous pouvez mettre à jour vous-même.</p>
           </li>
-          <li class="carte">
+          <li>
             <h3>Refonte UX/UI</h3>
             <p>Analyse de votre site actuel, maquettes sur Figma et tests avec de vrais utilisateurs.</p>
           </li>
-          <li class="carte">
+          <li>
             <h3>Diagnostic d’accessibilité</h3>
             <p>Vérification de premier niveau de votre site : navigation au clavier, lecteur d’écran, contrastes et structure. Vous recevez des recommandations concrètes pour l’améliorer.</p>
           </li>
-          <li class="carte">
+          <li>
             <h3>Documents accessibles</h3>
             <p>Mise en accessibilité de vos fichiers Word, PDF et PowerPoint.</p>
           </li>
         </ul>
+        </div>
       </div>
     </section>
 
@@ -468,26 +554,26 @@
     </section>
 
     <!-- ===== Questions ===== -->
-    <section id="questions" class="fond-alt" aria-labelledby="titre-faq">
+    <section id="questions" class="questions fond-alt" aria-labelledby="titre-faq">
       <div class="conteneur faq">
         <h2 id="titre-faq">Vos questions</h2>
-        <details><summary>L’analyse est-elle vraiment gratuite ?</summary><p>Oui. Elle ne vous engage à rien.</p></details>
-        <details><summary>Que regardez-vous ?</summary><p>La clarté des pages, l’affichage sur téléphone, les contrastes et la navigation au clavier. C’est un premier niveau, pas un audit RGAA complet.</p></details>
-        <details><summary>Je n’ai pas encore de site, puis-je vous écrire ?</summary><p>Bien sûr. Laissez le champ « site » vide et nous parlerons de votre projet.</p></details>
+        <details><summary>La maquette est-elle vraiment offerte ?</summary><p>Oui. Vous ne payez rien pour la maquette et elle ne vous engage à rien.</p></details>
+        <details><summary>Et si elle ne me plaît pas ?</summary><p>Vous ne payez rien, et nous en restons là si vous le souhaitez.</p></details>
+        <details><summary>Je n’ai pas encore de site, puis-je vous écrire ?</summary><p>Bien sûr. Laissez le champ « site » vide : nous parlerons de votre projet avant la maquette.</p></details>
         <details><summary>Vais-je pouvoir modifier mon site moi-même ?</summary><p>Avec un site vitrine WordPress, oui : vous pouvez mettre à jour vos contenus.</p></details>
-        <details><summary>Combien coûte un site ?</summary><p>Cela dépend du nombre de pages et de vos besoins. Le devis est gratuit.</p></details>
+        <details><summary>Combien coûte un site ?</summary><p>Les tarifs sont sur devis : ils dépendent du nombre de pages et de vos besoins. Le devis est gratuit.</p></details>
         <details><summary>Travaillez-vous hors de Toulon ?</summary><p>Oui, dans le Var et partout en France.</p></details>
       </div>
     </section>
 
     <!-- ===== Contact ===== -->
-    <section id="contact" aria-labelledby="titre-contact">
+    <section id="contact" class="sombre" aria-labelledby="titre-contact">
       <div class="conteneur">
         <div class="bloc-contact">
           <div>
             <h2 id="titre-contact">Un projet ? Parlons-en.</h2>
             <p>Basée à Toulon, je travaille avec des clients partout en France. Je vous réponds sous 48 heures.</p>
-            <p><a class="bouton bouton-secondaire" href="#analyse">Demander mon analyse gratuite</a></p>
+            <p><a class="bouton bouton-secondaire" href="#analyse">Demander ma maquette offerte</a></p>
           </div>
           <div>
             <a class="bouton" href="mailto:marjorie.ngoupende@gmail.com">Écrire un e-mail</a>
