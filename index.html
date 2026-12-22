@@ -252,6 +252,33 @@
 
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
     .pied-liens { list-style: none; margin: 0; padding: 1.5rem 0 0; border-top: 1px solid var(--pied-filet); display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+
+    /* ===== Accroche avec formulaire ===== */
+    @media (min-width: 52rem) { .accroche-grille { grid-template-columns: minmax(0, 1fr) 26rem; align-items: start; } }
+    .accroche .surtitre { font-size: 1rem; font-weight: 700; color: var(--accent); }
+    .points { padding-left: 1.2rem; }
+    .presentation { display: flex; align-items: center; gap: 1rem; margin-top: 2rem; }
+    .presentation img { width: 6rem; aspect-ratio: 1; object-fit: cover; object-position: center 20%; border-radius: 50%; }
+    .accroche .presentation p { margin: 0; font-size: 1.05rem; }
+    .boite-formulaire { background: var(--fond); border: 1px solid var(--bordure); border-top: 6px solid var(--accent); border-radius: .5rem; padding: 1.5rem; }
+    .boite-formulaire h2 { font-size: 1.4rem; }
+    .accroche .boite-formulaire p { font-size: 1rem; }
+    form > label { display: block; font-weight: 700; margin-top: 1rem; }
+    form span { font-weight: 400; color: var(--texte-doux); }
+    input[type="text"], input[type="email"], input[type="tel"] { width: 100%; min-height: 3rem; padding: .5rem .75rem; font: inherit; color: var(--texte); background: var(--fond); border: 2px solid var(--texte-doux); border-radius: .3rem; }
+    form fieldset { border: 0; padding: 0; margin: 1rem 0; }
+    form legend { font-weight: 700; padding: 0; }
+    form fieldset label { display: flex; align-items: center; gap: .6rem; min-height: 2.5rem; }
+    form fieldset input { width: 1.2rem; height: 1.2rem; accent-color: var(--accent); }
+    button.bouton { width: 100%; min-height: 3rem; border: 2px solid transparent; font: inherit; font-weight: 700; cursor: pointer; }
+    #analyse, #donnees { scroll-margin-top: 1rem; }
+    ol.grille { padding: 0; }
+    .bandeau { background: var(--fond-accent); }
+    .faq { max-width: 50rem; }
+    .faq details { border-bottom: 1px solid var(--bordure); padding: .75rem 0; }
+    .faq summary { cursor: pointer; font-weight: 700; }
+    .faq details p { margin: .5rem 0 0; }
+    .entete .bouton { margin: 0; padding: .5rem 1rem; }
   </style>
 </head>
 <body>
@@ -270,11 +297,13 @@
           <span>Web design et accessibilité numérique</span>
         </span>
       </a>
+      <a class="bouton" href="#analyse">Analyse gratuite</a>
       <nav aria-label="Menu principal">
         <ul>
           <li><a href="#services">Services</a></li>
           <li><a href="#realisations">Réalisations</a></li>
           <li><a href="#ressources">Ressources</a></li>
+          <li><a href="#questions">Questions</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
@@ -283,61 +312,50 @@
 
   <main id="contenu" tabindex="-1">
 
-    <!-- ===== Accroche ===== -->
+    <!-- ===== Accroche + formulaire ===== -->
     <div class="accroche">
       <div class="conteneur accroche-grille">
         <div>
-          <h1>Concevons des sites web <strong>simples</strong> et <strong>accessibles à tous</strong>.</h1>
-          <p>Trop de sites sont encore difficiles à utiliser, en particulier pour les personnes en situation de handicap. Web designer à Toulon, j’accompagne les particuliers, indépendants et associations, dans le Var et partout en France, pour créer des sites clairs, utiles et inclusifs.</p>
-          <a class="bouton" href="#contact">Parlons de votre projet</a>
+          <p class="surtitre">Web designer à Toulon · particuliers, professionnels, associations</p>
+          <h1>Votre site est-il <strong>simple</strong> et <strong>accessible à tous</strong> ?</h1>
+          <p>Je le regarde gratuitement et je vous dis ce qui peut freiner vos visiteurs.</p>
+          <ul class="points">
+            <li><strong>Analyse gratuite</strong> de votre site actuel.</li>
+            <li><strong>Des pistes concrètes</strong>, expliquées simplement.</li>
+            <li><strong>Sans engagement</strong> : vous décidez ensuite.</li>
+          </ul>
+          <div class="presentation">
+            <img src="portrait.jpg" alt="Portrait de Marjorie Ngoupende" width="560" height="700">
+            <p>C’est moi, Marjorie, qui regarde votre site et qui vous réponds.</p>
+          </div>
         </div>
-        <figure class="portrait">
-          <img src="portrait.jpg" alt="Portrait de Marjorie Ngoupende" width="560" height="700">
-        </figure>
+
+        <div class="boite-formulaire" id="analyse">
+          <h2>Recevoir mon analyse gratuite</h2>
+          <p>Les champs avec la mention « facultatif » peuvent rester vides.</p>
+          <form name="analyse" method="POST" action="/merci.html" data-netlify="true" netlify-honeypot="societe-web">
+            <input type="hidden" name="form-name" value="analyse">
+            <p hidden><label>Ne pas remplir : <input name="societe-web" tabindex="-1" autocomplete="off"></label></p>
+            <label for="prenom">Prénom</label>
+            <input id="prenom" name="prenom" type="text" autocomplete="given-name" required>
+            <label for="email">Adresse e-mail</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+            <label for="site">Adresse de votre site <span>(facultatif si vous n’en avez pas encore)</span></label>
+            <input id="site" name="site" type="text" inputmode="url" autocomplete="url" placeholder="votresite.fr">
+            <label for="telephone">Téléphone <span>(facultatif)</span></label>
+            <input id="telephone" name="telephone" type="tel" autocomplete="tel">
+            <fieldset>
+              <legend>Pour quand ? <span>(facultatif)</span></legend>
+              <label><input type="radio" name="delai" value="Dès que possible"> Dès que possible</label>
+              <label><input type="radio" name="delai" value="Sous 3 mois"> Sous 3 mois</label>
+              <label><input type="radio" name="delai" value="Je me renseigne"> Je me renseigne</label>
+            </fieldset>
+            <button class="bouton" type="submit">Envoyer ma demande</button>
+            <p class="note">Vos informations servent seulement à vous répondre. <a href="#donnees">Vos données</a></p>
+          </form>
+        </div>
       </div>
     </div>
-
-    <!-- ===== Deux piliers ===== -->
-    <section aria-label="Mes deux domaines d’expertise">
-      <div class="conteneur">
-        <ul class="piliers">
-          <li class="pilier">
-            <h2>Le design UX/UI</h2>
-            <p>Rendre votre site <strong>simple</strong> et <strong>agréable</strong> : vos visiteurs trouvent vite ce qu’ils cherchent.</p>
-          </li>
-          <li class="pilier">
-            <h2>L’accessibilité</h2>
-            <p>Rendre votre site utilisable par <strong>tout le monde</strong>, y compris les personnes en situation de handicap, selon le RGAA.</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ===== Services ===== -->
-    <section id="services" class="fond-alt" aria-labelledby="titre-services">
-      <div class="conteneur">
-        <h2 id="titre-services">Mes services</h2>
-        <p class="intro-section">Des prestations claires, adaptées à votre budget et à votre niveau d’autonomie.</p>
-        <ul class="grille">
-          <li class="carte">
-            <h3>Création de site WordPress</h3>
-            <p>Un site vitrine accessible, que vous pouvez mettre à jour vous-même.</p>
-          </li>
-          <li class="carte">
-            <h3>Refonte UX/UI</h3>
-            <p>Analyse de votre site actuel, maquettes sur Figma et tests avec de vrais utilisateurs.</p>
-          </li>
-          <li class="carte">
-            <h3>Diagnostic d’accessibilité</h3>
-            <p>Vérification de premier niveau de votre site : navigation au clavier, lecteur d’écran, contrastes et structure. Vous recevez des recommandations concrètes pour l’améliorer.</p>
-          </li>
-          <li class="carte">
-            <h3>Documents accessibles</h3>
-            <p>Mise en accessibilité de vos fichiers Word, PDF et PowerPoint.</p>
-          </li>
-        </ul>
-      </div>
-    </section>
 
     <!-- ===== Réalisations ===== -->
     <section id="realisations" aria-labelledby="titre-realisations">
@@ -373,12 +391,62 @@
             <p class="meta">UX/UI · Tests utilisateurs · Design system · <a href="realisation-coeurious.html">Lire l’étude de cas<span class="sr-only"> Coeurious</span></a></p>
           </li>
         </ul>
-        <p class="appel-projet">Votre site pourrait être le prochain. <a href="#contact">Écrivez-moi « TEST » : je regarde votre site gratuitement.</a></p>
+        <p class="appel-projet">Votre site pourrait être le prochain. <a href="#analyse">Demander mon analyse gratuite</a></p>
+      </div>
+    </section>
+
+    <!-- ===== Comment ça marche ===== -->
+    <section aria-labelledby="titre-etapes">
+      <div class="conteneur">
+        <h2 id="titre-etapes">Comment ça marche</h2>
+        <ol class="grille">
+          <li class="carte"><h3>1. Vous m’écrivez</h3><p>Vous remplissez le formulaire avec l’adresse de votre site ou votre projet.</p></li>
+          <li class="carte"><h3>2. Je regarde votre site</h3><p>Je vous réponds sous 48 heures, avec des mots simples.</p></li>
+          <li class="carte"><h3>3. Vous décidez</h3><p>Vous souhaitez aller plus loin ? Je vous propose un devis gratuit. Sinon, aucune obligation.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== Pourquoi ===== -->
+    <section class="bandeau" aria-labelledby="titre-pourquoi">
+      <div class="conteneur">
+        <h2 id="titre-pourquoi">Un site difficile à utiliser fait fuir sans bruit</h2>
+        <ul class="piliers">
+          <li class="pilier"><h3>Sur téléphone</h3><p>Le texte doit se lire sans zoomer et les boutons se toucher facilement.</p></li>
+          <li class="pilier"><h3>Design UX/UI</h3><p>Vos visiteurs doivent trouver vite ce qu’ils cherchent.</p></li>
+          <li class="pilier"><h3>Accessibilité</h3><p>Le clavier et le lecteur d’écran doivent permettre d’utiliser votre site.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Services ===== -->
+    <section id="services" aria-labelledby="titre-services">
+      <div class="conteneur">
+        <h2 id="titre-services">Mes services</h2>
+        <p class="intro-section">Des prestations claires, adaptées à votre budget et à votre niveau d’autonomie. Le devis est gratuit.</p>
+        <ul class="grille">
+          <li class="carte">
+            <h3>Création de site WordPress</h3>
+            <p>Un site vitrine accessible, que vous pouvez mettre à jour vous-même.</p>
+          </li>
+          <li class="carte">
+            <h3>Refonte UX/UI</h3>
+            <p>Analyse de votre site actuel, maquettes sur Figma et tests avec de vrais utilisateurs.</p>
+          </li>
+          <li class="carte">
+            <h3>Diagnostic d’accessibilité</h3>
+            <p>Vérification de premier niveau de votre site : navigation au clavier, lecteur d’écran, contrastes et structure. Vous recevez des recommandations concrètes pour l’améliorer.</p>
+          </li>
+          <li class="carte">
+            <h3>Documents accessibles</h3>
+            <p>Mise en accessibilité de vos fichiers Word, PDF et PowerPoint.</p>
+          </li>
+        </ul>
       </div>
     </section>
 
     <!-- ===== Ressources ===== -->
-    <section id="ressources" class="fond-alt" aria-labelledby="titre-ressources">
+    <section id="ressources" aria-labelledby="titre-ressources">
       <div class="conteneur">
         <div class="tete-section">
           <h2 id="titre-ressources">Ressources sur l’accessibilité</h2>
@@ -399,6 +467,19 @@
       </div>
     </section>
 
+    <!-- ===== Questions ===== -->
+    <section id="questions" class="fond-alt" aria-labelledby="titre-faq">
+      <div class="conteneur faq">
+        <h2 id="titre-faq">Vos questions</h2>
+        <details><summary>L’analyse est-elle vraiment gratuite ?</summary><p>Oui. Elle ne vous engage à rien.</p></details>
+        <details><summary>Que regardez-vous ?</summary><p>La clarté des pages, l’affichage sur téléphone, les contrastes et la navigation au clavier. C’est un premier niveau, pas un audit RGAA complet.</p></details>
+        <details><summary>Je n’ai pas encore de site, puis-je vous écrire ?</summary><p>Bien sûr. Laissez le champ « site » vide et nous parlerons de votre projet.</p></details>
+        <details><summary>Vais-je pouvoir modifier mon site moi-même ?</summary><p>Avec un site vitrine WordPress, oui : vous pouvez mettre à jour vos contenus.</p></details>
+        <details><summary>Combien coûte un site ?</summary><p>Cela dépend du nombre de pages et de vos besoins. Le devis est gratuit.</p></details>
+        <details><summary>Travaillez-vous hors de Toulon ?</summary><p>Oui, dans le Var et partout en France.</p></details>
+      </div>
+    </section>
+
     <!-- ===== Contact ===== -->
     <section id="contact" aria-labelledby="titre-contact">
       <div class="conteneur">
@@ -406,6 +487,7 @@
           <div>
             <h2 id="titre-contact">Un projet ? Parlons-en.</h2>
             <p>Basée à Toulon, je travaille avec des clients partout en France. Je vous réponds sous 48 heures.</p>
+            <p><a class="bouton bouton-secondaire" href="#analyse">Demander mon analyse gratuite</a></p>
           </div>
           <div>
             <a class="bouton" href="mailto:marjorie.ngoupende@gmail.com">Écrire un e-mail</a>
@@ -453,7 +535,7 @@
         </div>
         <div>
           <h2 id="accessibilite">Accessibilité</h2>
-          <p>Page conçue et développée dans les normes RGAA</p>
+          <p>Page conçue en suivant les bonnes pratiques du RGAA (premier niveau, sans audit complet)</p>
           <p>Un problème d’accès ? <a href="mailto:marjorie.ngoupende@gmail.com">Signalez-le-moi</a>.</p>
           <details id="adapter-affichage">
             <summary>Adapter l’affichage avec votre navigateur</summary>
@@ -482,8 +564,14 @@
           </details>
         </div>
       </div>
+      <details id="donnees">
+        <summary>Vos données personnelles</summary>
+        <p>Le formulaire recueille votre prénom, votre e-mail et, si vous le souhaitez, votre site, votre téléphone et votre délai. Marjorie Ngoupende les utilise seulement pour répondre à votre demande (article 6.1.b du RGPD). Elles sont reçues via l’hébergeur Netlify (États-Unis) et conservées 3 ans au maximum après le dernier contact.</p>
+        <p>Vous pouvez demander à les consulter, les corriger ou les supprimer en écrivant à <a href="mailto:marjorie.ngoupende@gmail.com">marjorie.ngoupende@gmail.com</a>. Vous pouvez aussi saisir la <a href="https://www.cnil.fr/fr/plaintes">CNIL</a>.</p>
+      </details>
       <ul class="pied-liens">
         <li><a href="#accessibilite">Accessibilité : premier niveau </a></li>
+        <li><a href="#donnees">Vos données</a></li>
         <li>Aucun cookie de suivi</li>
         <li>© 2026 Marjorie Ngoupende</li>
       </ul>
@@ -499,6 +587,9 @@
       var actuel = racine.getAttribute('data-theme') || 'system';
 
       bloc.hidden = false;
+      document.querySelectorAll('a[href="#donnees"]').forEach(function (a) {
+        a.addEventListener('click', function () { document.getElementById('donnees').open = true; });
+      });
 
       choix.forEach(function (radio) {
         radio.checked = (radio.value === actuel);
