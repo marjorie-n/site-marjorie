@@ -140,6 +140,13 @@
     .entete .bouton { margin: 0; padding: .5rem 1rem; }
     .entete-menu { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 2rem; }
 
+    /* En-tête vert foncé, comme sur la page d'accueil */
+    header { background: #00343b; color: #fff; border-bottom-color: #2f6f77; }
+    header .marque, header nav a, header .marque-texte span { color: #fff; }
+    header .bouton { background: #a8e0e6; color: #00282e; }
+    header .logo { border: 1px solid #a8e0e6; }
+    header :focus-visible { outline-color: #ffd0c9; }
+
     /* ===== Sections ===== */
     section { padding: 3.5rem 0; }
     .fond-alt { background: var(--fond-alt); }
@@ -214,7 +221,7 @@
 
     /* ===== Étude de cas ===== */
     .fil { font-size: 1rem; margin: 0 0 1.25rem; }
-    .fil ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem .5rem; }
+    .fil ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .5rem; }
     .fil li + li::before { content: "›"; margin-right: .5rem; color: var(--texte-doux); }
     .cas-chapo { font-size: 1.25rem; color: var(--texte-doux); max-width: 46rem; }
     .fiche { display: grid; gap: 1rem 2rem; grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); margin: 2rem 0 0; padding: 1.25rem 1.5rem; background: var(--fond); border: 1px solid var(--bordure); border-left: 6px solid var(--accent); }
