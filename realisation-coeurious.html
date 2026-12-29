@@ -137,6 +137,8 @@
     }
     .bouton:hover { text-decoration: underline; }
     .bouton-secondaire { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
+    .entete .bouton { margin: 0; padding: .5rem 1rem; }
+    .entete-menu { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 2rem; }
 
     /* ===== Sections ===== */
     section { padding: 3.5rem 0; }
@@ -252,13 +254,17 @@
           <span>Web design et accessibilité numérique</span>
         </span>
       </a>
-      <nav aria-label="Menu principal">
-        <ul>
-          <li><a href="./#services">Services</a></li>
-          <li><a href="./#realisations" aria-current="true">Réalisations</a></li>
-          <li><a href="./#contact">Contact</a></li>
-        </ul>
-      </nav>
+      <div class="entete-menu">
+        <nav aria-label="Menu principal">
+          <ul>
+            <li><a href="./#services">Services</a></li>
+            <li><a href="./#realisations" aria-current="true">Réalisations</a></li>
+            <li><a href="./#questions">Questions</a></li>
+            <li><a href="./#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <a class="bouton" href="./#analyse">Ma maquette offerte</a>
+      </div>
     </div>
   </header>
 
